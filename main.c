@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+#include "main.h"
 
 int main(int argc, char *argv[])
 {
@@ -15,6 +17,76 @@ int main(int argc, char *argv[])
         return 1;
     }
     
-    
+    int len = (argc - 3) / 3;
+    char *mas = malloc(len);
+    int j = 1;
+
+    for (int i = 0; i < len; i++)
+    {
+        int first, second;
+        char operator;
+
+        // цифра
+        if (read_int(argv[j++], &first)) // j = 2
+        {
+            free(mas);
+            return 3;
+        }
+        
+        // операратор
+        if (read_char(argv[j++], &operator)) // j = 3
+        {
+            free(mas);
+            return 3;
+        }
+
+        // цифра
+        if (read_int(argv[j++], &second)) // j = 2
+        {
+            free(mas);
+            return 3;
+        }
+
+        mas[i] = process(first, operator, second);
+        printf("Ответ №%d: %d\n", i+1, mas[i]);
+    }
 }
 
+int read_int(char* text, int* res)
+{
+    if (sscanf(text, "%d", res) != 1)
+    {
+        printf("Неверный формат числа\n");
+        return 1;
+    }
+    return 0;
+}
+
+int read_char(char* text, char* res)
+{
+    if (strlen(text) != 1 || sscanf(text, "%c", res) != 1 || strchr("+-*%", *res) == NULL)
+    {
+        printf("Неверный формат символа\n");
+        return 1;
+    }
+    return 0;
+}
+
+int process(int first, char operator, int second)
+{
+    switch (operator) 
+    {
+        case '+':
+            return first + second;
+        
+        case '-':
+            return first - second;
+
+        case '*':
+            return first * second;
+
+        case '%':
+            return first % second;
+    }
+    return 0;
+}
