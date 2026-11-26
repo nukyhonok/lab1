@@ -5,20 +5,35 @@
 
 int main(int argc, char *argv[])
 {
+    if (argc < 6)
+    {
+        printf("Неверное кол-во аргументов\n");
+        return 1;
+    }
+
     if (strcmp(argv[argc-2], "-k") != 0)
     {
         printf("Неверно использован или отсутсвует ключ -к\n");
         return 2;
     }
 
-    if (argc < 6 || argc % 3 != 0)
+    int k;
+    char extra;
+    if (sscanf(argv[argc-1], "%d%c", &k, &extra) != 1)
+    {
+        printf("Ключ -к не является числом\n");
+        return 4;
+    }
+
+    if (argc % 3 != 0)
     {
         printf("Неверное кол-во аргументов\n");
         return 1;
     }
     
     int len = (argc - 3) / 3;
-    char *mas = malloc(len);
+    char *mas = malloc(len+1);
+    mas[len] = '\0';
     int j = 1;
 
     for (int i = 0; i < len; i++)
@@ -50,6 +65,11 @@ int main(int argc, char *argv[])
         mas[i] = process(first, operator, second);
         printf("Ответ №%d: %d\n", i+1, mas[i]);
     }
+    
+    print_res(mas, k);
+    
+    free(mas);
+    return 0;
 }
 
 int read_int(char* text, int* res)
@@ -89,4 +109,14 @@ int process(int first, char operator, int second)
             return first % second;
     }
     return 0;
+}
+
+void print_res(char* text, int key)
+{
+    printf("Результирующая строка: ");
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        printf("%c", text[i] - key);
+    }
+    printf("\n");
 }
