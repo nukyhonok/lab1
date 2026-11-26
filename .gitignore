@@ -1,2 +1,3 @@
 cmdcalc
 *.o
+*.out
